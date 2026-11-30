@@ -2,6 +2,8 @@
 
 Screen reader support and lock-on aiming for **THE HOUSE OF THE DEAD 2: Remake** (Steam), so blind players can play it with NVDA.
 
+**Made and tested with the free demo.** The full game hasn't been tested yet.
+
 It reads the menus, settings, popups and the Trunk, and adds a lock-on that keeps the crosshair on the most dangerous zombie while you fire. It never targets civilians, shoots thrown axes and barrels out of the air first, and can lock onto pickups, crates with items inside, and chains or locks. Speech stays quiet during play unless you ask.
 
 Built by Claude (Anthropic) together with **smoovgunner**, a blind player who tested it by ear.

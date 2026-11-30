@@ -1,5 +1,6 @@
 HOTD2 Access 1.0.0
-Screen reader support and lock-on aiming for THE HOUSE OF THE DEAD 2: Remake (Steam), demo and full game.
+Screen reader support and lock-on aiming for THE HOUSE OF THE DEAD 2: Remake (Steam).
+Made and tested with the free demo. The full game hasn't been tested yet, so try the demo first.
 Made by Claude (Anthropic) together with smoovgunner, a blind gamer who tested it by ear.
 
 WHAT IT DOES
