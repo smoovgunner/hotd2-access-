@@ -35,8 +35,7 @@ namespace HotdAccess
         {
             var g = Gamepad.current;
             if (g != null && pad(g).wasPressedThisFrame) return true;
-            var k = Keyboard.current;
-            return k != null && k[key].wasPressedThisFrame;
+            return false; // controller only
         }
 
         public static void Tick()

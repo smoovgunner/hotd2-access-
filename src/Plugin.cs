@@ -20,7 +20,7 @@ namespace HotdAccess
     [BepInPlugin("smoovgunner.hotd2access", "HOTD2 Access", Version)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.4";
         internal static Plugin I;
 
         void Awake()
@@ -28,7 +28,7 @@ namespace HotdAccess
             I = this;
             Speech.Init(Path.GetDirectoryName(Info.Location), Path.Combine(Paths.BepInExRootPath, "HotdAccess-history.log"));
             var h = new Harmony("smoovgunner.hotd2access");
-            foreach (var t in new[] { typeof(PopupPatch), typeof(TrunkItemPatch), typeof(TrunkAddPatch), typeof(TrunkRemovePatch), typeof(TrunkGroupAddPatch), typeof(ItemPopupPatch), typeof(ControllerPopupPatch) })
+            foreach (var t in new[] { typeof(PopupPatch), typeof(TrunkItemPatch), typeof(TrunkAddPatch), typeof(TrunkRemovePatch), typeof(TrunkGroupAddPatch), typeof(ItemPopupPatch), typeof(TabPatch) })
                 try { h.PatchAll(t); } catch (Exception e) { Logger.LogError(e); Speech.Log("patch failed " + t.Name + ": " + e.Message); }
             try { MP_Menu.OnMenuOpened += Menus.OnMenuOpened; } catch (Exception e) { Logger.LogError(e); }
             Speech.Say("House of the Dead 2 Access loaded.");
@@ -55,7 +55,7 @@ namespace HotdAccess
         {
             try { Menus.Tick(); } catch (Exception e) { Speech.Log("menu error: " + e); }
             try { Popups.Tick(); } catch (Exception e) { Speech.Log("popup error: " + e); }
-            try { KeyboardKeys.Tick(); } catch (Exception e) { Speech.Log("keyboard error: " + e.Message); }
+            try { ControllerPopup.Tick(); } catch (Exception e) { Speech.Log("controller popup error: " + e.Message); }
         }
         void LateUpdate()
         {
@@ -322,41 +322,53 @@ namespace HotdAccess
         static void Postfix(MP_ControllerDisconnectedPopup __instance) { Popups.QueueOther(__instance.gameObject, "Controller not found. Turn on or reconnect your controller, then press A."); }
     }
 
-    // Keyboard players: Space fires and Left Shift reloads (the game only has mouse buttons for these).
-    internal static class KeyboardKeys
+    // The game stops when player 1's controller is missing. Say so, and let Enter hand player 1 the keyboard.
+    internal static class ControllerPopup
     {
-        static readonly HashSet<object> done = new HashSet<object>(); static float next;
+        [DllImport("user32.dll")] static extern short GetAsyncKeyState(int vKey);
+        [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+        static bool enterWasDown;
+        // The game stops reading the keyboard while this screen is up, so ask Windows directly.
+        static bool EnterPressed()
+        {
+            bool down = (GetAsyncKeyState(0x0D) & 0x8000) != 0;
+            bool pressed = down && !enterWasDown;
+            enterWasDown = down;
+            if (!pressed) return false;
+            GetWindowThreadProcessId(GetForegroundWindow(), out var pid);
+            return pid == (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
+        }
+        static bool wasShowing; static float next;
         public static void Tick()
         {
-            if (Time.unscaledTime < next) return;
-            next = Time.unscaledTime + 2f;
-            var mgr = UnityEngine.Object.FindObjectOfType<MegaPixel.Input.MP_InputManager>();
-            if (mgr == null) return;
-            var sets = Traverse.Create(mgr).Field("inputActions").GetValue<MP_InputActions[]>();
-            if (sets == null) return;
-            foreach (var a in sets)
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            bool showing = false;
+            if (Time.unscaledTime >= next || wasShowing)
             {
-                if (a == null || done.Contains(a)) continue;
-                done.Add(a);
-                Bind(a.asset, "Fire", "<Keyboard>/space");
-                Bind(a.asset, "Reload", "<Keyboard>/leftShift");
+                next = Time.unscaledTime + 0.5f;
+                var p = UnityEngine.Object.FindObjectOfType<MP_ControllerDisconnectedPopup>();
+                showing = p != null && p.gameObject.activeInHierarchy;
             }
+            else return;
+            if (showing && !wasShowing)
+            {
+                Speech.Say("Controller not found. Turn your controller back on and press A.", true);
+                Speech.Log("controller popup shown");
+            }
+            wasShowing = showing;
         }
-        static void Bind(UnityEngine.InputSystem.InputActionAsset asset, string action, string path)
+    }
+
+    // Options tabs (LB and RB): say which tab you're on
+    [HarmonyPatch(typeof(CR_SettingsMenuTabButton), nameof(CR_SettingsMenuTabButton.SetAsCurrentlySelected))]
+    internal static class TabPatch
+    {
+        static void Postfix(CR_SettingsMenuTabButton __instance)
         {
-            try
-            {
-                foreach (var map in asset.actionMaps)
-                {
-                    var act = map.FindAction(action);
-                    if (act == null) continue;
-                    bool on = map.enabled; if (on) map.Disable();
-                    UnityEngine.InputSystem.InputActionSetupExtensions.AddBinding(act, path);
-                    if (on) map.Enable();
-                    Speech.Log("keyboard: " + path + " -> " + map.name + "/" + action);
-                }
-            }
-            catch (Exception e) { Speech.Log("keyboard bind failed " + action + ": " + e.Message); }
+            var t = string.Join(", ", Ui.Texts(__instance.gameObject).ToArray());
+            if (t.Length == 0) t = Speech.Clean(__instance.gameObject.name.Replace("btn_", "").Replace("_", " "));
+            Speech.Say(t + " tab", true);
         }
     }
 

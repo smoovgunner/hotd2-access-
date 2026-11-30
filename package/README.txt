@@ -1,6 +1,7 @@
-HOTD2 Access 1.0.0
+HOTD2 Access 1.0.4
 Screen reader support and lock-on aiming for THE HOUSE OF THE DEAD 2: Remake (Steam).
 Made and tested with the free demo. The full game hasn't been tested yet, so try the demo first.
+A controller is required (Xbox, PlayStation or similar). There is no keyboard support: this game is built for a controller or light gun.
 Made by Claude (Anthropic) together with smoovgunner, a blind gamer who tested it by ear.
 
 WHAT IT DOES
@@ -28,26 +29,21 @@ Controller (Xbox name / PlayStation name):
   D-pad down: lock onto the nearest item and hear what it is and where. Press again for the next item.
   D-pad up: how many zombies there are and where (left, ahead, right), how many are close, if one is attacking, and how many items are on screen.
   The game's own buttons: RT or A / Cross fires, LT or B / Circle reloads, D-pad left and right switch weapons, Start pauses.
-Keyboard and mouse:
-  Tab: lock onto a zombie, again for the next.
-  R: lock onto an item, again for the next.
-  Q: zombie report.
-  Space or left mouse button: fire.
-  Left Shift or right mouse button: reload.
-  Escape: pause.
 
 MENUS
-Move with the d-pad, left stick or arrow keys. A or Enter selects, B or Escape goes back.
+Move with the d-pad or left stick. A selects, B goes back.
 On settings, left and right change the value and NVDA reads the new one.
+In Options, LB and RB switch tabs (for example Display for graphics), and NVDA says the tab name.
 
 THE TRUNK (before a level)
 Pick up to 2 bonus items to take into the level. You collect them by playing.
-  LB and RB (Q and E on the keyboard) browse items.
-  A (Enter) adds the item. B (Escape) takes the last one back out.
-  X (Tab) when you're done. The game asks if you're sure.
+  LB and RB browse items.
+  A adds the item. B takes the last one back out.
+  X / Square when you're done. The game asks if you're sure.
 
 TIPS
-- If the game says your controller isn't found, turn it on or plug it back in, then press A.
+- If the game says your controller isn't found, NVDA tells you. Turn it on or plug it back in, then press A.
+- If the game crashes while loading (often at the Trunk), lower the graphics in Options, Display tab, and update your graphics driver.
 - Zombies always win over items: if one attacks while you're aimed at an item, the lock goes back to the zombie. Press d-pad down again when it's clear.
 - A log of everything the mod said is in BepInEx\HotdAccess-history.log inside the game folder. It helps when reporting a problem.
 

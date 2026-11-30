@@ -4,7 +4,7 @@ Screen reader support and lock-on aiming for **THE HOUSE OF THE DEAD 2: Remake**
 
 **Made and tested with the free demo.** The full game hasn't been tested yet.
 
-It reads the menus, settings, popups and the Trunk, and adds a lock-on that keeps the crosshair on the most dangerous zombie while you fire. It never targets civilians, shoots thrown axes and barrels out of the air first, and can lock onto pickups, crates with items inside, and chains or locks. Speech stays quiet during play unless you ask.
+It reads the menus, settings, popups and the Trunk, and adds a lock-on that keeps the crosshair on the most dangerous zombie while you fire. It never targets civilians, shoots thrown axes and barrels out of the air first, and can lock onto pickups, crates with items inside, and chains or locks. Speech stays quiet during play unless you ask. Controller only.
 
 Built by Claude (Anthropic) together with **smoovgunner**, a blind player who tested it by ear.
 
@@ -34,7 +34,7 @@ Copy `bin\Release\net472\HotdAccess.dll` and NVDA's 64-bit `nvdaControllerClient
 
 | File | What it does |
 |---|---|
-| `Plugin.cs` | Entry point and a self-restoring runner object; NVDA speech and the `BepInEx\HotdAccess-history.log` log; menu reading (follows the EventSystem selection and value changes); popups; the Trunk; pickup names; the controller-disconnected notice; Space and Left Shift bindings for keyboard players. |
+| `Plugin.cs` | Entry point and a self-restoring runner object; NVDA speech and the `BepInEx\HotdAccess-history.log` log; menu reading (follows the EventSystem selection and value changes); popups; the Trunk; pickup names; the controller-disconnected notice; options tab names. |
 | `LockOn.cs` | Finds zombies (`CR_Enemy`), bosses, thrown weapons, pickups (`CR_Collectible`), crates holding items and chains; ranks threats; checks the line of fire for civilians; moves the crosshair onto the target each frame. |
 
 ## Contributing
