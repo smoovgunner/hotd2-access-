@@ -1,4 +1,4 @@
-HOTD2 Access 1.0.4
+HOTD2 Access 1.0.5
 Screen reader support and lock-on aiming for THE HOUSE OF THE DEAD 2: Remake (Steam).
 Made and tested with the free demo. The full game hasn't been tested yet, so try the demo first.
 A controller is required (Xbox, PlayStation or similar). There is no keyboard support: this game is built for a controller or light gun.
@@ -30,10 +30,15 @@ Controller (Xbox name / PlayStation name):
   D-pad up: how many zombies there are and where (left, ahead, right), how many are close, if one is attacking, and how many items are on screen.
   The game's own buttons: RT or A / Cross fires, LT or B / Circle reloads, D-pad left and right switch weapons, Start pauses.
 
+CONTINUES
+When you lose all your life, the game pauses on a continue screen and NVDA tells you how many credits you have.
+  Y / Triangle: continue and jump back in.
+  X / Square: get another credit when you have none left (if the game offers it).
+
 MENUS
 Move with the d-pad or left stick. A selects, B goes back.
 On settings, left and right change the value and NVDA reads the new one.
-In Options, LB and RB switch tabs (for example Display for graphics), and NVDA says the tab name.
+In Options, LB and RB switch tabs (for example Quality for graphics), and NVDA says the tab name.
 
 THE TRUNK (before a level)
 Pick up to 2 bonus items to take into the level. You collect them by playing.
@@ -43,7 +48,10 @@ Pick up to 2 bonus items to take into the level. You collect them by playing.
 
 TIPS
 - If the game says your controller isn't found, NVDA tells you. Turn it on or plug it back in, then press A.
-- If the game crashes while loading (often at the Trunk), lower the graphics in Options, Display tab, and update your graphics driver.
+- If the game crashes while loading (often at the Trunk), it's the graphics driver dropping out, not the mod. What fixed it in testing:
+  plug your laptop in (on battery the graphics chip gets less power), and in Options, Quality tab, turn on Performance Mode and VSync,
+  turn off Motion Blur, Bloom, Ambient Occlusion and Anti-aliasing, set Shadow Quality to the lowest, and try 1280x720.
+  Updating your graphics driver helps too.
 - Zombies always win over items: if one attacks while you're aimed at an item, the lock goes back to the zombie. Press d-pad down again when it's clear.
 - A log of everything the mod said is in BepInEx\HotdAccess-history.log inside the game folder. It helps when reporting a problem.
 

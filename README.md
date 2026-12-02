@@ -34,7 +34,7 @@ Copy `bin\Release\net472\HotdAccess.dll` and NVDA's 64-bit `nvdaControllerClient
 
 | File | What it does |
 |---|---|
-| `Plugin.cs` | Entry point and a self-restoring runner object; NVDA speech and the `BepInEx\HotdAccess-history.log` log; menu reading (follows the EventSystem selection and value changes); popups; the Trunk; pickup names; the controller-disconnected notice; options tab names. |
+| `Plugin.cs` | Entry point and a self-restoring runner object; NVDA speech and the `BepInEx\HotdAccess-history.log` log; menu reading (follows the EventSystem selection and value changes); popups; the Trunk; pickup names; the controller-disconnected notice; options tab names; the continue screen (credits left, Y / Triangle to continue). |
 | `LockOn.cs` | Finds zombies (`CR_Enemy`), bosses, thrown weapons, pickups (`CR_Collectible`), crates holding items and chains; ranks threats; checks the line of fire for civilians; moves the crosshair onto the target each frame. |
 
 ## Contributing

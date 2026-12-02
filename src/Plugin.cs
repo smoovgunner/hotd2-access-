@@ -20,7 +20,7 @@ namespace HotdAccess
     [BepInPlugin("smoovgunner.hotd2access", "HOTD2 Access", Version)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Version = "1.0.4";
+        public const string Version = "1.0.5";
         internal static Plugin I;
 
         void Awake()
@@ -28,7 +28,7 @@ namespace HotdAccess
             I = this;
             Speech.Init(Path.GetDirectoryName(Info.Location), Path.Combine(Paths.BepInExRootPath, "HotdAccess-history.log"));
             var h = new Harmony("smoovgunner.hotd2access");
-            foreach (var t in new[] { typeof(PopupPatch), typeof(TrunkItemPatch), typeof(TrunkAddPatch), typeof(TrunkRemovePatch), typeof(TrunkGroupAddPatch), typeof(ItemPopupPatch), typeof(TabPatch) })
+            foreach (var t in new[] { typeof(PopupPatch), typeof(TrunkItemPatch), typeof(TrunkAddPatch), typeof(TrunkRemovePatch), typeof(TrunkGroupAddPatch), typeof(ItemPopupPatch), typeof(TabPatch), typeof(DeathPatch) })
                 try { h.PatchAll(t); } catch (Exception e) { Logger.LogError(e); Speech.Log("patch failed " + t.Name + ": " + e.Message); }
             try { MP_Menu.OnMenuOpened += Menus.OnMenuOpened; } catch (Exception e) { Logger.LogError(e); }
             Speech.Say("House of the Dead 2 Access loaded.");
@@ -369,6 +369,28 @@ namespace HotdAccess
             var t = string.Join(", ", Ui.Texts(__instance.gameObject).ToArray());
             if (t.Length == 0) t = Speech.Clean(__instance.gameObject.name.Replace("btn_", "").Replace("_", " "));
             Speech.Say(t + " tab", true);
+        }
+    }
+
+    // Continue screen when you go down: credits left and which button continues
+    [HarmonyPatch(typeof(CR_PlayerDeathScreen), nameof(CR_PlayerDeathScreen.RedrawElement))]
+    internal static class DeathPatch
+    {
+        static bool wasUp; static string lastSaid = "";
+        static void Postfix(CR_PlayerDeathScreen __instance)
+        {
+            bool up = __instance.gameObject.activeSelf;
+            if (!up) { wasUp = false; lastSaid = ""; return; }
+            var tr = Traverse.Create(__instance);
+            bool canContinue = tr.Field("playerCanContinue").GetValue<bool>();
+            bool canBuy = tr.Field("playerCanBuyTokens").GetValue<bool>();
+            var credits = tr.Field("currentContinuesText").GetValue<TMP_Text>();
+            var c = credits != null ? Speech.Clean(credits.text) : "";
+            string core = (c.Length > 0 ? "Credits: " + c + ". " : "")
+                + (canContinue ? "Press Y or Triangle to continue." : canBuy ? "Press X or Square to get a credit, then Y or Triangle to continue." : "No credits left.");
+            if (core == lastSaid) { wasUp = true; return; }
+            Speech.Say((wasUp ? "" : "You're down. ") + core, true);
+            lastSaid = core; wasUp = true;
         }
     }
 
